@@ -34,9 +34,10 @@ const drawSupportPins = function (rec) {
 };
 
 const drawNote = function (rec, note) {
+  const fontOffset = 14;
   const notePosition = {
     x: rec.x + 25,
-    y: rec.y + rec.height / 2 - 14,
+    y: rec.y + rec.height / 2 - fontOffset,
   };
 
   r.DrawText(note, notePosition.x, notePosition.y, 25, r.WHITE);

@@ -1,11 +1,11 @@
 const r = require("raylib");
 const t = require("./tonebar");
 
-const running = function () {
+const running = () => {
   return !r.WindowShouldClose();
 };
 
-const setup = function () {
+const setup = () => {
   const screen = { width: 1280, height: 720 };
   const title = "Xylophone";
   const FPS = 240;
@@ -34,7 +34,7 @@ const setup = function () {
   };
 };
 
-const update = function (world) {
+const update = (world) => {
   const dt = r.GetFrameTime();
   const { xylophone } = world;
 
@@ -42,7 +42,7 @@ const update = function (world) {
   t.animateXylophone(xylophone, dt);
 };
 
-const draw = function (world) {
+const draw = (world) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
@@ -51,7 +51,7 @@ const draw = function (world) {
   r.EndDrawing();
 };
 
-const teardown = function () {
+const teardown = () => {
   r.CloseAudioDevice();
   r.CloseWindow();
 };

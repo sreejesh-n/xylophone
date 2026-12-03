@@ -1,13 +1,13 @@
 const { setup, running, update, draw, teardown } = require("./sketch");
 
-const loop = function (world) {
+const loop = (world) => {
   while (running()) {
     update(world);
     draw(world);
   }
 };
 
-const main = function () {
+const main = () => {
   const world = setup();
   loop(world);
   teardown();

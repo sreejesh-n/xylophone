@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const createTonebar = function (x, y, width, height, color, note, key) {
+const createTonebar = (x, y, width, height, color, note, key) => {
   return {
     rec: { x, y, width, height },
     color,
@@ -15,7 +15,7 @@ const createTonebar = function (x, y, width, height, color, note, key) {
   };
 };
 
-const drawSupportPins = function (rec) {
+const drawSupportPins = (rec) => {
   const centerX = rec.x + rec.width / 2;
   const pins = {
     top: {
@@ -33,7 +33,7 @@ const drawSupportPins = function (rec) {
   r.DrawCircleV(pins.bottom, pins.radius, r.WHITE);
 };
 
-const drawNote = function (rec, note) {
+const drawNote = (rec, note) => {
   const fontOffset = 14;
   const notePosition = {
     x: rec.x + 25,
@@ -43,7 +43,7 @@ const drawNote = function (rec, note) {
   r.DrawText(note, notePosition.x, notePosition.y, 25, r.WHITE);
 };
 
-const drawTonebar = function (config) {
+const drawTonebar = (config) => {
   const { rec, color, note } = config;
 
   r.DrawRectangleRounded(rec, 0.4, 720, color);
@@ -51,20 +51,20 @@ const drawTonebar = function (config) {
   drawNote(rec, note);
 };
 
-const drawXylophone = function (xylophone) {
+const drawXylophone = (xylophone) => {
   xylophone.forEach((tonebar) => drawTonebar(tonebar));
 };
 
-function reset(tonebar) {
+const reset = (tonebar) => {
   const { rec, original, offset } = tonebar;
 
   rec.y = original.y;
   offset.x = 0;
   offset.y = 0;
   tonebar.isAnimating = false;
-}
+};
 
-const animateXylophone = function (xylophone, dt) {
+const animateXylophone = (xylophone, dt) => {
   for (const tonebar of xylophone) {
     const { rec, offset, maximumY } = tonebar;
 
@@ -77,7 +77,7 @@ const animateXylophone = function (xylophone, dt) {
   }
 };
 
-const playTonebar = function (tonebar) {
+const playTonebar = (tonebar) => {
   const { key, offset, animationOffset, sound } = tonebar;
 
   if (r.IsKeyPressed(key)) {
@@ -89,7 +89,7 @@ const playTonebar = function (tonebar) {
   }
 };
 
-const playXylophone = function (xylophone) {
+const playXylophone = (xylophone) => {
   xylophone.forEach((tonebar) => playTonebar(tonebar));
 };
 

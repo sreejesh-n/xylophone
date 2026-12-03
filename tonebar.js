@@ -52,9 +52,7 @@ const drawTonebar = function (config) {
 };
 
 const drawXylophone = function (xylophone) {
-  for (const tonebar of xylophone) {
-    drawTonebar(tonebar);
-  }
+  xylophone.forEach((tonebar) => drawTonebar(tonebar));
 };
 
 function reset(tonebar) {
@@ -92,9 +90,7 @@ const playTonebar = function (tonebar) {
 };
 
 const playXylophone = function (xylophone) {
-  for (const tonebar of xylophone) {
-    playTonebar(tonebar);
-  }
+  xylophone.forEach((tonebar) => playTonebar(tonebar));
 };
 
 module.exports = {
